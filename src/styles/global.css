@@ -34,15 +34,11 @@ ul {
   margin: 0;
 }
 
-ul:not([role='list']) > li + li {
-  margin-block-start: 1.2rem;
-}
-
 ul[role='list'] {
   list-style: none;
   padding: 0;
 }
 
 ul[role='list'] > li + li {
-  margin-block-start: 0.6rem;
+  margin-block-start: 0.5rem;
 }
