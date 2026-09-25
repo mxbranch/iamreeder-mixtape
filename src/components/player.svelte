@@ -66,6 +66,13 @@
       class={['player__toggle', { paused }]}
       onclick={togglePlayOnClickHandler}
     >
+      <span class="visually-hidden">
+        {#if paused}
+          Play
+        {:else}
+          Pause
+        {/if}
+      </span>
       <img src={songData.art} alt="" />
       <div class="overlay">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
