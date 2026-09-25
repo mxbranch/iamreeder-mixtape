@@ -10,7 +10,8 @@
   --space-m: clamp(1.6875rem, 1.6108rem + 0.3409vw, 1.875rem);
   --space-s-l: clamp(1.125rem, 0.5625rem + 2.5vw, 2.5rem);
 
-  --step--1: clamp(1rem, 1rem + 0vw, 1rem);
+  --step--2: clamp(0.7813rem, 0.7736rem + 0.0341vw, 0.8rem);
+  --step--1: clamp(0.9375rem, 0.9119rem + 0.1136vw, 1rem);
   --step-0: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
   --step-1: clamp(1.2656rem, 1.1442rem + 0.5398vw, 1.5625rem);
   --step-2: clamp(1.4238rem, 1.2073rem + 0.9624vw, 1.9531rem);

@@ -18,8 +18,8 @@ const { title, description } = Astro.props
     <main id="content" class="main">
       <div class="main__bg">
         <Image src={sky} alt="" />
-        <Image src={cloudsBG} alt="" />
-        <Image src={cloudsFG} alt="" data-foreground />
+        <Image src={cloudsBG} alt="" quality="mid" />
+        <Image src={cloudsFG} alt="" quality="mid" data-foreground />
       </div>
       <slot />
     </main>
@@ -29,7 +29,7 @@ const { title, description } = Astro.props
           Reeder
         </a>
         <p>
-          Thank you for visiting the Infinite Reeder Machine; music by a human,
+          Thank you for visiting the Infinite Reeder Machine: music by a human,
           for humans, forever. 💙
         </p>
       </div>

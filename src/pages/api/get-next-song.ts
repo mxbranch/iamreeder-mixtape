@@ -45,7 +45,7 @@ const songs: Song[] = [
   },
   {
     name: 'The Gate (Demo)',
-    album: 'dreams',
+    album: 'affirmations',
     note: 'Unrealised Entryway',
     audio: 'gasb_00_theGate_midsectionDemo.mp3',
   },

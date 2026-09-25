@@ -6,6 +6,7 @@
 
   let duration = $state(0)
   let currentTime = $state(0)
+  let progress = $derived((currentTime / duration) * 100)
 
   let durationTimestamp = $derived(secondsToTimestamp(duration))
   let currentTimestamp = $derived(secondsToTimestamp(currentTime))
@@ -14,7 +15,7 @@
 
   async function getNextSong() {
     const apiRes = await fetch(
-      `${API_PATH}${songData?.currentIndex ? `?current-index=${songData.currentIndex}` : ''}`
+      `${API_PATH}${songData?.currentIndex !== undefined ? `?current-index=${songData.currentIndex}` : ''}`
     )
     if (!apiRes.ok) return
     songData = await apiRes.json()
@@ -47,31 +48,52 @@
   getNextSong()
 </script>
 
-{#if songData !== undefined}
-  <audio
-    src={songData.audio}
-    onended={audioOnEndedHandler}
-    bind:this={audioElement}
-    bind:paused
-    bind:currentTime
-    bind:duration
-    volume={0.8}
-    autoplay={!firstPlay}
-  ></audio>
-  <button
-    type="button"
-    class={['player__toggle', { paused }]}
-    onclick={togglePlayOnClickHandler}
-  >
-    <img src={songData.art} alt="" width={512} />
-    <div class="overlay"></div>
-  </button>
-  <span>{songData.note}</span>
-  <a href={songData.bandcamp}>Buy My Stuff</a>
-  <span style="font-variant-numeric: tabular-nums;">
-    {currentTimestamp} / {durationTimestamp}
-  </span>
-  <span>{firstPlay}</span>
-{:else}
-  <span>Loading...</span>
-{/if}
+<section class="player flow" style="--flow-spacing: var(--space-s);">
+  {#if songData !== undefined}
+    <audio
+      src={songData.audio}
+      onended={audioOnEndedHandler}
+      bind:this={audioElement}
+      bind:paused
+      bind:currentTime
+      bind:duration
+      volume={0.8}
+      autoplay={!firstPlay}
+    ></audio>
+
+    <button
+      type="button"
+      class={['player__toggle', { paused }]}
+      onclick={togglePlayOnClickHandler}
+    >
+      <img src={songData.art} alt="" />
+      <div class="overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path
+            fill-rule="evenodd"
+            d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </div>
+    </button>
+
+    <div class="player__title">
+      <span>{songData.album}</span>
+      <h2>
+        {songData.name}
+      </h2>
+    </div>
+    <div class="player__progress">
+      <div class="bar" style={`--percent: ${progress}%;`}></div>
+      <div class="time">{currentTimestamp} / {durationTimestamp}</div>
+    </div>
+
+    <div class="player__misc repel">
+      <a href={songData.bandcamp}>Buy On Bandcamp</a>
+      <p>{songData.note}</p>
+    </div>
+  {:else}
+    <span>Loading...</span>
+  {/if}
+</section>

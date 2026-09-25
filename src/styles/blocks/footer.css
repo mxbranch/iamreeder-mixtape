@@ -7,7 +7,7 @@ footer {
 
   /* Pin to the bottom */
   margin-block-start: auto;
-  padding: var(--space-s);
+  padding: var(--space-m);
 
   & .footer__logo {
     font-family: var(--font-serif);

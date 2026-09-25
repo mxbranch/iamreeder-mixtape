@@ -8,6 +8,7 @@
 
 @import './compositions/flow.css' layer(composition);
 @import './compositions/grid.css' layer(composition);
+@import './compositions/repel.css' layer(composition);
 
 @import './blocks/main.css' layer(block);
 @import './blocks/footer.css' layer(block);
