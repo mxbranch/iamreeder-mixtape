@@ -1,0 +1,57 @@
+---
+import { Font } from 'astro:assets'
+import '#/styles/index.css'
+
+export interface Props {
+  title?: string
+  description?: string
+}
+
+const { title, description } = Astro.props
+const defaultTitle = 'Infinite Reeder Machine'
+
+function wrapTitle(title?: string) {
+  if (!title) return defaultTitle
+  return `${title} | ${defaultTitle}`
+}
+
+const seoTitle = wrapTitle(title)
+const seoDescription =
+  description ??
+  'The Infinite Reeder Machine - an endless looping mixtape of chill fantasy vibes.'
+
+const pathname = Astro.url.pathname
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+
+  <title>{seoTitle}</title>
+
+  <script is:inline>
+    document.documentElement.classList.replace('no-js', 'js')
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+
+  <link rel="canonical" href={`https://${Astro.site?.host}${pathname}`} />
+  <link rel="me" href="https://bsky.app/profile/iamreeder.com" />
+  <link rel="me" href="mailto:talktome@iamreeder.com" />
+
+  <meta name="description" content={seoDescription} />
+  <meta property="og:title" content={seoTitle} />
+  <meta property="og:description" content={seoDescription} />
+  <meta property="og:url" content={`https://${Astro.site?.host}${pathname}`} />
+  {/*
+    <meta
+    property="og:image"
+    content={`https://${Astro.site?.host}/opengraph.png`}
+    />
+    */}
+  <meta property="og:type" content="website" />
+
+  {/* Fonts */}
+  <Font cssVariable="--font-serif" preload />
+  <Font cssVariable="--font-sans" preload />
+</head>

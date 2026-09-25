@@ -1,0 +1,48 @@
+:root {
+  background-color: var(--brand-dark);
+}
+
+body {
+  font-size: var(--step-0);
+  font-family: var(--font-sans);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+a:not([class]) {
+  text-decoration-color: var(--brand-white);
+  text-decoration-thickness: 1px;
+  transition-property: color text-underline-offset;
+  transition-duration: 250ms;
+  text-underline-offset: 0.1lh;
+  color: var(--brand-white);
+  font-weight: 500;
+}
+
+a:not([class]):hover {
+  text-underline-offset: 0.2lh;
+  color: var(--beige);
+}
+
+a:visited {
+  color: var(--brand-white);
+}
+
+ul {
+  margin: 0;
+}
+
+ul:not([role='list']) > li + li {
+  margin-block-start: 1.2rem;
+}
+
+ul[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+ul[role='list'] > li + li {
+  margin-block-start: 0.6rem;
+}

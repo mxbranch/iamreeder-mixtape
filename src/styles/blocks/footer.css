@@ -1,0 +1,21 @@
+footer {
+  width: 100%;
+  background-color: var(--brand-dark);
+
+  font-size: var(--step--1);
+  color: var(--brand-white);
+
+  /* Pin to the bottom */
+  margin-block-start: auto;
+  padding: var(--space-s);
+
+  & .footer__logo {
+    font-family: var(--font-serif);
+    text-decoration: none;
+    color: var(--brand-white);
+    font-size: var(--step-3);
+  }
+  & .footer_logo:hover {
+    color: var(--beige);
+  }
+}

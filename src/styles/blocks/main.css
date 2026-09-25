@@ -1,0 +1,34 @@
+.main {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  & > .main__bg {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-behind);
+
+    & > img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    & > img[data-foreground] {
+      object-fit: contain;
+      object-position: bottom right;
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+}

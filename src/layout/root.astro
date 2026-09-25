@@ -1,0 +1,83 @@
+---
+import Head, { type Props as HeadProps } from '#/components/head.astro'
+
+import cloudsBG from '#/assets/img/cloudsBG.png'
+import cloudsFG from '#/assets/img/cloudsFG.png'
+import sky from '#/assets/img/sky.png'
+
+import { Image } from 'astro:assets'
+
+interface Props extends HeadProps {}
+
+const { title, description } = Astro.props
+---
+
+<html lang="en" class="no-js">
+  <Head title={title} description={description} />
+  <body>
+    <main id="content" class="main">
+      <div class="main__bg">
+        <Image src={sky} alt="" />
+        <Image src={cloudsBG} alt="" />
+        <Image src={cloudsFG} alt="" data-foreground />
+      </div>
+      <slot />
+    </main>
+    <footer class="grid">
+      <div class="flow">
+        <a href="https://iamreeder.com" class="footer__logo">
+          Reeder
+        </a>
+        <p>
+          Thank you for visiting the Infinite Reeder Machine; music by a human,
+          for humans, forever. 💙
+        </p>
+      </div>
+      <ul role="list">
+        <li>
+          <strong>Buy my music</strong>
+        </li>
+        <li>
+          <a href="https://iamreeder.bandcamp.com">Bandcamp</a>
+        </li>
+        <li>
+          <a href="https://ampwall.com/a/iamreeder">Ampwall</a>
+        </li>
+      </ul>
+      <ul role="list">
+        <li>
+          <strong>Get In Touch</strong>
+        </li>
+        <li>
+          <a href="mailto:talktome@iamreeder.com">Email Me!</a>
+        </li>
+        <li>
+          <a href="https://bsky.app/profile/iamreeder.com">Bluesky</a>
+        </li>
+        <li>
+          <a href="https://buttondown.com/iamreeder">Newsletter (Infrequent)</a>
+        </li>
+        <li>
+          <a href="https://iamreeder.com">Website</a>
+        </li>
+      </ul>
+      <div class="flow">
+        <ul role="list">
+          <li>
+            <strong>Colophon</strong>
+          </li>
+          <li>
+            Music by <a href="https://www.iamreeder.com">Reeder</a>
+          </li>
+          <li>
+            Site by <a href="https://www.mxbranch.com">D. R. Branch</a>
+          </li>
+          <li>
+            Sky painting by the wonderful{' '}
+            <a href="https://vgen.co/aitze">Lancelot</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

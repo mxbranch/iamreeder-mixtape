@@ -1,0 +1,22 @@
+:root {
+  --beige: oklch(0.87 0.01 95);
+  --brand-white: oklch(0.978 0.014 252);
+  --brand-light: oklch(0.48 0.14 255);
+  --brand: oklch(0.42 0.13 255);
+  --brand-dark: oklch(0.34 0.11 255);
+  --brand-black: oklch(0.18 0.06 255);
+
+  --space-s: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --space-m: clamp(1.6875rem, 1.6108rem + 0.3409vw, 1.875rem);
+  --space-s-l: clamp(1.125rem, 0.5625rem + 2.5vw, 2.5rem);
+
+  --step--1: clamp(1rem, 1rem + 0vw, 1rem);
+  --step-0: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --step-1: clamp(1.2656rem, 1.1442rem + 0.5398vw, 1.5625rem);
+  --step-2: clamp(1.4238rem, 1.2073rem + 0.9624vw, 1.9531rem);
+  --step-3: clamp(1.6018rem, 1.2583rem + 1.5265vw, 2.4414rem);
+  --step-4: clamp(1.802rem, 1.2908rem + 2.2722vw, 3.0518rem);
+  --step-5: clamp(2.0273rem, 1.2961rem + 3.2498vw, 3.8147rem);
+
+  --z-behind: -10;
+}
