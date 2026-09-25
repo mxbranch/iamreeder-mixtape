@@ -11,3 +11,4 @@
 
 @import './blocks/main.css' layer(block);
 @import './blocks/footer.css' layer(block);
+@import './blocks/player.css' layer(block);

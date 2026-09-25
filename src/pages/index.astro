@@ -1,7 +1,8 @@
 ---
 import Root from '#/layout/root.astro'
+import Player from '#/components/player.svelte'
 ---
 
 <Root>
-  <h1>Infinite</h1>
+  <Player client:only="svelte" />
 </Root>

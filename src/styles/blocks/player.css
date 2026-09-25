@@ -1,0 +1,34 @@
+.player__toggle {
+  position: relative;
+  border: unset;
+  background: unset;
+  padding: 0;
+  margin: 0;
+
+  scale: 1;
+
+  & > .overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    backdrop-filter: grayscale(100%);
+  }
+
+  &.paused {
+    scale: 0.85;
+
+    & > .overlay {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .player__toggle {
+    transition: scale 500ms ease;
+
+    & > .overlay {
+      transition: opacity 500ms ease;
+    }
+  }
+}
