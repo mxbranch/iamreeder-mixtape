@@ -3,6 +3,8 @@ import { defineConfig, fontProviders } from 'astro/config'
 
 import netlify from '@astrojs/netlify'
 
+import svelte from '@astrojs/svelte';
+
 // https://astro.build/config
 export default defineConfig({
   fonts: [
@@ -38,7 +40,9 @@ export default defineConfig({
       cssVariable: '--font-sans',
     },
   ],
+
   site: 'https://infinite.iamreeder.com',
+
   adapter: netlify({
     devFeatures: {
       environmentVariables: true,
@@ -46,5 +50,7 @@ export default defineConfig({
       images: true,
     },
   }),
+
   trailingSlash: 'always',
+  integrations: [svelte()],
 })
