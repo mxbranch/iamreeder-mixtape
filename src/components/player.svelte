@@ -57,7 +57,7 @@
       bind:paused
       bind:currentTime
       bind:duration
-      volume={0.8}
+      volume={0.9}
       autoplay={!firstPlay}
     ></audio>
 
