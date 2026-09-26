@@ -1,8 +1,8 @@
 .player {
   display: flex;
   flex-direction: column;
-  width: 80svw;
-  max-width: 540px;
+  width: 90svw;
+  max-width: 620px;
 
   background: oklch(from var(--brand-white) l c h / 0.7);
   backdrop-filter: blur(2px);
