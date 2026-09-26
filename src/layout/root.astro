@@ -1,9 +1,8 @@
 ---
 import Head, { type Props as HeadProps } from '#/components/head.astro'
 
-import cloudsBG from '#/assets/img/cloudsBG.png'
+import cloudsBG from '#/assets/img/cloudsBG.jpg'
 import cloudsFG from '#/assets/img/cloudsFG.png'
-import sky from '#/assets/img/sky.png'
 
 import { Image } from 'astro:assets'
 
@@ -17,9 +16,8 @@ const { title, description } = Astro.props
   <body>
     <main id="content" class="main">
       <div class="main__bg">
-        <Image src={sky} alt="" />
-        <Image src={cloudsBG} alt="" quality="mid" />
-        <Image src={cloudsFG} alt="" quality="mid" data-foreground />
+        <Image src={cloudsBG} alt="" />
+        <Image src={cloudsFG} alt="" quality="high" data-foreground />
       </div>
       <slot />
     </main>
