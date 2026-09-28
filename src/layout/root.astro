@@ -16,8 +16,14 @@ const { title, description } = Astro.props
   <body>
     <main id="content" class="main">
       <div class="main__bg">
-        <Image src={cloudsBG} alt="" />
-        <Image src={cloudsFG} alt="" quality="high" data-foreground />
+        <Image src={cloudsBG} alt="" loading="eager" />
+        <Image
+          src={cloudsFG}
+          alt=""
+          quality="high"
+          loading="eager"
+          data-foreground
+        />
       </div>
       <slot />
     </main>
