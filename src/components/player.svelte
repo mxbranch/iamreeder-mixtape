@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
+
   // Store for data from the API route
   let songData = $state<PlayingSong>()
   // The autoplay attribute of the audio element is only activated once the play
@@ -51,7 +53,7 @@
     return `${mins}:${seconds < 10 ? `0${seconds}` : seconds}`
   }
 
-  getNextSong()
+  onMount(async () => await getNextSong())
 </script>
 
 <section class="player flow" style="--flow-spacing: var(--space-s);">
