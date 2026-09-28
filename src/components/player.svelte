@@ -1,13 +1,18 @@
 <script lang="ts">
+  // Store for data from the API route
   let songData = $state<PlayingSong>()
+  // The autoplay attribute of the audio element is only activated once the play
+  // toggle has been activated for the first time, avoiding the site autoplaying
+  // music when first loaded.
+  let autoplay = $state(false)
+
+  // Bound to audio element properties below
   let audioElement: HTMLAudioElement | undefined = $state()
   let paused = $state(true)
-  let firstPlay = $state(true)
-
   let duration = $state(0)
   let currentTime = $state(0)
-  let progress = $derived((currentTime / duration) * 100)
 
+  let progress = $derived((currentTime / duration) * 100)
   let durationTimestamp = $derived(secondsToTimestamp(duration))
   let currentTimestamp = $derived(secondsToTimestamp(currentTime))
 
@@ -33,8 +38,9 @@
 
   async function togglePlayOnClickHandler() {
     paused = !paused
-    if (firstPlay) {
-      firstPlay = false
+    // If this is the first time the toggle is activated, switch on autoplay.
+    if (!autoplay) {
+      autoplay = true
     }
   }
 
@@ -58,7 +64,7 @@
       bind:currentTime
       bind:duration
       volume={0.9}
-      autoplay={!firstPlay}
+      {autoplay}
     ></audio>
 
     <button
