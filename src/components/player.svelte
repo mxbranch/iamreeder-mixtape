@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
 
   // Store for data from the API route
-  let songData = $state<PlayingSong>()
+  let songData = $state.raw<PlayingSong>()
   // The autoplay attribute of the audio element is only activated once the play
   // toggle has been activated for the first time, avoiding the site autoplaying
   // music when first loaded.
