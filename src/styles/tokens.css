@@ -1,6 +1,7 @@
 :root {
   --beige: oklch(0.87 0.01 95);
   --brand-white: oklch(0.978 0.014 252);
+  --brand-surface: oklch(0.936 0.053 252);
   --brand-light: oklch(0.48 0.14 255);
   --brand: oklch(0.42 0.13 255);
   --brand-dark: oklch(0.34 0.11 255);

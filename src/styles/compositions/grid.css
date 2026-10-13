@@ -1,8 +1,16 @@
-.grid {
+.grid-auto {
   display: grid;
+  grid-template-columns: auto-fill minmax(16rem, 1fr);
   grid-template-columns: repeat(
     var(--grid-placement, auto-fill),
     minmax(var(--grid-min-item-size, 16rem), 1fr)
   );
-  gap: var(--gutter, var(--space-m));
+  gap: 2rem;
+  gap: var(--grid-gap, var(--space-m, 1rem));
+  align-items: stretch;
+  align-items: var(--grid-align-items, stretch);
+
+  & > .grid-auto-span-all {
+    grid-column: 1 / -1;
+  }
 }

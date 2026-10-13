@@ -27,60 +27,98 @@ const { title, description } = Astro.props
       </div>
       <slot />
     </main>
-    <footer class="grid">
-      <div class="flow">
-        <a href="https://iamreeder.com" class="footer__logo">
-          Reeder
-        </a>
-        <p>
-          Thank you for visiting the Infinite Reeder Machine: music by a human,
-          for humans, forever. 💙
-        </p>
-      </div>
-      <ul role="list">
-        <li>
-          <strong>Buy my music</strong>
-        </li>
-        <li>
-          <a href="https://iamreeder.bandcamp.com">Bandcamp</a>
-        </li>
-        <li>
-          <a href="https://ampwall.com/a/iamreeder">Ampwall</a>
-        </li>
-      </ul>
-      <ul role="list">
-        <li>
+    <footer>
+      <div class="footer__wrapper | wrapper grid-auto">
+        <div class="flow grid-auto-span-all">
+          <a href="https://iamreeder.com" class="footer__logo">
+            Reeder
+          </a>
+          <p>
+            Thank you for visiting the Infinite Reeder Machine: music by a
+            human, for humans, forever. 💙
+          </p>
+        </div>
+        <div class="flow">
+          <strong>Browse</strong>
+          <ul role="list">
+            <li>
+              <a href="https://www.iamreeder.com">Website</a>
+            </li>
+            <li>
+              <a href="https://www.iamreeder.com/music">Music</a>
+            </li>
+            <li>
+              <a href="https://www.iamreeder.com/services">Services</a>
+            </li>
+          </ul>
+        </div>
+        <div class="flow">
+          <strong>Listen</strong>
+          <ul role="list">
+            <li>
+              <a href="https://music.iamreeder.com">Bandcamp</a>
+            </li>
+            <li>
+              <a href="https://ampwall.com/a/iamreeder">Ampwall</a>
+            </li>
+            <li>
+              <a href="https://music.apple.com/us/artist/reeder/1607249668">
+                Apple Music
+              </a>
+            </li>
+            <li>
+              <a href="https://tidal.com/@iamreeder">Tidal</a>
+            </li>
+          </ul>
+        </div>
+        <div class="flow">
           <strong>Get in touch</strong>
-        </li>
-        <li>
-          <a href="mailto:talktome@iamreeder.com">Email</a>
-        </li>
-        <li>
-          <a href="https://bsky.app/profile/iamreeder.com">Bluesky</a>
-        </li>
-        <li>
-          <a href="https://buttondown.com/iamreeder">Newsletter (Infrequent)</a>
-        </li>
-        <li>
-          <a href="https://iamreeder.com">Website</a>
-        </li>
-      </ul>
-      <div class="flow">
-        <ul role="list">
-          <li>
-            <strong>Credits</strong>
-          </li>
-          <li>
-            Music by <a href="https://www.iamreeder.com">Reeder</a>
-          </li>
-          <li>
-            Site by <a href="https://www.mxbranch.com">D. R. Branch</a>
-          </li>
-          <li>
-            Sky painting by the wonderful{' '}
-            <a href="https://vgen.co/aitze">Lancelot</a>
-          </li>
-        </ul>
+          <ul role="list">
+            <li>
+              <a href="mailto:talktome@iamreeder.com">Email</a>
+            </li>
+            <li>
+              <a href="https://bsky.app/profile/iamreeder.com">Bluesky</a>
+            </li>
+            <li>
+              <a href="https://buttondown.com/iamreeder">
+                Newsletter (Infrequent)
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="flow">
+          <strong>Extra</strong>
+          <ul role="list">
+            <li>
+              <a href="https://infinite.iamreeder.com">
+                Infinite Reeder Machine
+              </a>
+            </li>
+            <li>
+              <a href="https://whales.iamreeder.com">
+                🐋 <span class="visually-hidden">Whales</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="flow">
+          <ul role="list">
+            <li>
+              <strong>Credits</strong>
+            </li>
+            <li>
+              Music by <a href="https://www.iamreeder.com">Reeder</a>
+            </li>
+            <li>
+              Site by <a href="https://www.mxbranch.com">D. R. Branch</a>
+            </li>
+            <li>
+              Sky painting by the wonderful{' '}
+              <a href="https://vgen.co/aitze">Lancelot</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   </body>

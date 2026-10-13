@@ -36,7 +36,7 @@ export default defineConfig({
     {
       provider: fontProviders.fontsource(),
       name: 'Figtree',
-      weights: [400, 600],
+      weights: ['100 900'],
       cssVariable: '--font-sans',
     },
   ],

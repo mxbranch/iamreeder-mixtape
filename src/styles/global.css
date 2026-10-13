@@ -1,5 +1,6 @@
 :root {
   background-color: var(--brand-dark);
+  font-size: 14px;
 }
 
 body {
@@ -12,22 +13,28 @@ body {
 }
 
 a:not([class]) {
-  text-decoration-color: var(--brand-white);
-  text-decoration-thickness: 1px;
-  transition-property: color text-underline-offset;
-  transition-duration: 250ms;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 0.075em;
   text-underline-offset: 0.1lh;
-  color: var(--brand-white);
-  font-weight: 500;
+  color: var(--brand);
+  font-weight: 600;
+  transition:
+    color 250ms,
+    text-decoration-thickness 125ms;
 }
 
-a:not([class]):hover {
-  text-underline-offset: 0.2lh;
-  color: var(--beige);
+a:not([class]):hover,
+a:not([class]):visited:hover {
+  text-decoration-thickness: 0em;
+  color: var(--brand-light);
 }
 
-a:visited {
-  color: var(--brand-white);
+a:not([class]):visited {
+  color: var(--brand);
+}
+
+strong {
+  font-weight: 700;
 }
 
 ul {
@@ -57,4 +64,13 @@ https://github.com/mayank99/reset.css/blob/main/package/index.css
   white-space: nowrap !important;
   border: 0 !important;
   user-select: none !important;
+}
+
+.wrapper {
+  position: relative;
+  container: wrapper / inline-size;
+  margin-inline: auto;
+  inline-size: var(--wrapper-width, 100svw);
+  max-inline-size: var(--wrapper-max-width, 1300px);
+  padding-inline: var(--wrapper-padding-inline, var(--space-m, 1rem));
 }
