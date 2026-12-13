@@ -9,34 +9,15 @@ import svelte from '@astrojs/svelte'
 export default defineConfig({
   fonts: [
     {
-      provider: fontProviders.local(),
-      name: 'Captain Edward',
+      provider: fontProviders.fontsource(),
+      name: 'Faculty Glyphic',
+      weights: ['400'],
       cssVariable: '--font-serif',
-      options: {
-        variants: [
-          {
-            src: [
-              './src/assets/fonts/regular.woff',
-              './src/assets/fonts/regular.woff2',
-            ],
-            weight: 500,
-            style: 'normal',
-          },
-          {
-            src: [
-              './src/assets/fonts/bold.woff',
-              './src/assets/fonts/bold.woff2',
-            ],
-            weight: 700,
-            style: 'normal',
-          },
-        ],
-      },
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Figtree',
-      weights: ['100 900'],
+      name: 'Funnel Sans',
+      weights: ['300 800'],
       cssVariable: '--font-sans',
     },
   ],
